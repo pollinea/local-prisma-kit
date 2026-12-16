@@ -1,5 +1,7 @@
 # Local PRISMA Kit
 
+> **Language / Langue:** **English** · [Français (Québec / Canada)](README.fr.md)
+
 **Offline, page-anchored systematic review and meta-analysis pipeline** for **PRISMA 2020** workflows and reproducible **R (`metafor`)** synthesis—built for research labs in psychology, public health, clinical sciences, and social sciences.
 
 > **Guiding Principle: AI assists; humans adjudicate and validate.**  
@@ -146,7 +148,8 @@ local-prisma-kit/
 ├── LICENSE                         # GNU Affero General Public License v3.0 (AGPL-3.0-only)
 ├── COMMERCIAL-LICENSE.md           # Commercial licensing, Pollinea trademark & PI disclaimer
 ├── CITATION.cff                    # Machine-readable academic citation metadata (CFF 1.2.0)
-├── README.md                       # Project documentation
+├── README.md                       # Project documentation (English)
+├── README.fr.md                    # Documentation en français (Québec / Canada)
 ├── .env.example                    # Local environment configuration (Ollama, schema, audit)
 ├── .gitignore                      # Hardened ignore rules (research data, PDFs, CSVs, audit logs)
 ├── pyproject.toml                  # Python package configuration (core + [full], [pdf], [dev])
