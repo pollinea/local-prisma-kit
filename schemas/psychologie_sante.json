@@ -1,0 +1,91 @@
+{
+  "schema_id": "psychologie_sante_v1",
+  "version": "1.0.0",
+  "title": "Schéma d'extraction — Psychologie clinique et santé",
+  "description": "Champs standardisés pour revues systématiques PRISMA 2020 et méta-analyses en psychologie et sciences de la santé. Chaque champ extrait exige une citation textuelle exacte et un numéro de page.",
+  "require_citation_and_page": true,
+  "default_status": "a_verifier",
+  "fields": [
+    {
+      "name": "author_year",
+      "label": "Auteur(s) et année",
+      "type": "string",
+      "required": true,
+      "description": "Premier auteur suivi de l'année de publication (ex. Tremblay et al., 2024)."
+    },
+    {
+      "name": "country",
+      "label": "Pays de l'étude",
+      "type": "string",
+      "required": true,
+      "description": "Pays où les données ont été collectées (ex. Canada, France)."
+    },
+    {
+      "name": "study_design",
+      "label": "Devis méthodologique",
+      "type": "string",
+      "required": true,
+      "allowed_values": [
+        "ECR",
+        "quasi-experimental",
+        "cohorte",
+        "cas-temoins",
+        "transversal",
+        "autre"
+      ],
+      "description": "Devis de l'étude (ex. ECR pour essai contrôlé randomisé)."
+    },
+    {
+      "name": "n_total",
+      "label": "Taille d'échantillon totale (N)",
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "description": "Nombre total de participants inclus dans l'analyse."
+    },
+    {
+      "name": "n_intervention",
+      "label": "Taille groupe intervention (n_int)",
+      "type": "integer",
+      "required": false,
+      "min": 0,
+      "description": "Nombre de participants dans le groupe intervention."
+    },
+    {
+      "name": "n_control",
+      "label": "Taille groupe contrôle (n_ctrl)",
+      "type": "integer",
+      "required": false,
+      "min": 0,
+      "description": "Nombre de participants dans le groupe témoin / contrôle."
+    },
+    {
+      "name": "instruments",
+      "label": "Instruments / échelles psychométriques",
+      "type": "list[string]",
+      "required": true,
+      "description": "Liste des instruments validés utilisés (ex. GAD-7, PHQ-9, BDI-II, PSS-10)."
+    },
+    {
+      "name": "main_results",
+      "label": "Résultats principaux",
+      "type": "string",
+      "required": true,
+      "description": "Synthèse factuelle des résultats principaux sur le critère de jugement primaire."
+    },
+    {
+      "name": "effect_size",
+      "label": "Taille d'effet (yi)",
+      "type": "number",
+      "required": false,
+      "description": "Valeur numérique de la taille d'effet standardisée (ex. g de Hedges ou d de Cohen)."
+    },
+    {
+      "name": "effect_size_se",
+      "label": "Erreur-type de la taille d'effet (sei)",
+      "type": "number",
+      "required": false,
+      "description": "Erreur-type associée à la taille d'effet pour pondération par variance inverse dans metafor."
+    }
+  ]
+}

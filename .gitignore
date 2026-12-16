@@ -1,0 +1,74 @@
+# ==============================================================================
+# Python build, packaging & cache artifacts
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.installed.cfg
+build/
+dist/
+wheels/
+sdist/
+pip-wheel-metadata/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing, linting & coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ==============================================================================
+# Secrets & local environment configuration
+# ==============================================================================
+.env
+.env.*
+!.env.example
+
+# ==============================================================================
+# Research data, PDFs, exports & audit logs (never commit study corpora!)
+# ==============================================================================
+data/
+output/
+exports/
+pdfs/
+audit*.jsonl
+*.csv
+*.xlsx
+
+# ==============================================================================
+# R / metafor generated outputs
+# ==============================================================================
+.Rhistory
+.RData
+.Rproj.user/
+
+# ==============================================================================
+# OS & editor junk
+# ==============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

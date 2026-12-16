@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use Local PRISMA Kit in a systematic review, meta-analysis, or methodological publication, please cite it using the metadata below."
+type: software
+title: "Local PRISMA Kit: Offline, Page-Anchored Systematic Review and Meta-Analysis Pipeline"
+authors:
+  - family-names: "Plante"
+    given-names: "Benoît"
+version: "0.1.0"
+date-released: "2026-12-15"
+license: "AGPL-3.0-only"
+repository-code: "https://github.com/pollinea/local-prisma-kit"
+url: "https://pollinea.app"
+abstract: >-
+  An offline, page-anchored, and auditable systematic review and meta-analysis pipeline
+  supporting RIS/BibTeX/ASReview LAB ingestion with PRISMA 2020 counts, Docling PDF parsing,
+  local Ollama structured extraction with mandatory verbatim quote and page-number anchoring,
+  human-in-the-loop validation locking, exact Cohen's Kappa with Fleiss-Cohen-Everitt 95%
+  confidence intervals, and reproducible R (metafor) export.
+keywords:
+  - prisma
+  - systematic-review
+  - meta-analysis
+  - metafor
+  - asreview
+  - docling
+  - ollama
+  - cohen-kappa
+  - inter-rater-reliability
+  - open-science

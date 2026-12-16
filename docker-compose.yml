@@ -1,0 +1,55 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: kit-prisma-ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - prisma_local_net
+
+  asreview:
+    image: ghcr.io/asreview/asreview:latest
+    container_name: kit-prisma-asreview
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ASREVIEW_PORT:-5000}:5000"
+    volumes:
+      - ./data/asreview:/data
+    command: ["lab", "--ip", "0.0.0.0", "--port", "5000"]
+    networks:
+      - prisma_local_net
+
+  kit-prisma:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_FULL: "false"
+    container_name: kit-prisma-cli
+    env_file:
+      - .env.example
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      KIT_PRISMA_DATA_DIR: /data
+      KIT_PRISMA_OUTPUT_DIR: /output
+      KIT_PRISMA_AUDIT_LOG: /output/audit_log.jsonl
+    volumes:
+      - ./data:/data
+      - ./output:/output
+      - ./schemas:/app/schemas:ro
+    depends_on:
+      - ollama
+    networks:
+      - prisma_local_net
+    profiles:
+      - cli
+
+volumes:
+  ollama_models:
+
+networks:
+  prisma_local_net:
+    driver: bridge
